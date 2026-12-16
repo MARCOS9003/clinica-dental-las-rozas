@@ -118,22 +118,29 @@ function playIcon(svg){
   svg.classList.add('play')
   svg.querySelector('animate')?.beginElement()
 }
+const previewTimers = new WeakMap()
 const previews = 'IntersectionObserver' in window && new IntersectionObserver(entries=>{
   for(const entry of entries){
-    if(!entry.isIntersecting)continue
-    previews.unobserve(entry.target)
-    setTimeout(()=>{
-      if(entry.target.isConnected)playIcon(entry.target)
-    },250 + entry.target.offsetLeft % 500)
+    const icon = entry.target
+    // Rearmar solo al salir para evitar repeticiones por pequeños desplazamientos.
+    if(entry.intersectionRatio <= .05){
+      clearTimeout(previewTimers.get(icon))
+      previewTimers.delete(icon)
+    }else if(entry.intersectionRatio >= .8 && !previewTimers.has(icon)){
+      const delay = icon.getBoundingClientRect().left > innerWidth / 2 ? 220 : 100
+      previewTimers.set(icon,setTimeout(()=>{
+        if(icon.isConnected)playIcon(icon)
+      },delay))
+    }
   }
-},{threshold:.8})
+},{threshold:[.05,.8],rootMargin:'-72px 0px 0px 0px'})
 function previewIcons(){
   if(previews)previews.disconnect()
   document.querySelectorAll('#cards button').forEach(button=>{
     const svg=button.querySelector('.treatment')
     button.onpointerenter=e=>{if(e.pointerType!=='touch')playIcon(svg)}
     button.onfocus=()=>{if(button.matches(':focus-visible'))playIcon(svg)}
-    if(previews && matchMedia('(hover:none)').matches)previews.observe(button)
+    if(previews && matchMedia('(hover:none)').matches)previews.observe(svg)
   })
 }
 let expanded=false
