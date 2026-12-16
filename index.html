@@ -2,6 +2,17 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Antes de que el navegador restaure el desplazamiento o busque la sección.
+  const entryType = performance.getEntriesByType('navigation')[0]?.type
+  if (entryType !== 'back_forward') {
+    history.scrollRestoration = 'manual'
+    if (location.hash === '#tratamientos' || (entryType === 'reload' && location.hash)) {
+      history.replaceState(history.state, '', location.pathname + location.search)
+    }
+    if (!location.hash) window.scrollTo({top: 0, behavior: 'instant'})
+  }
+</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Maqueta de diseño web para la Clínica Dental Dr. Luis Domínguez en Las Rozas. Tratamientos y tarifas ficticios. Sin reservas reales.">
 <title>Maqueta · Clínica Dental Dr. Luis Domínguez · Las Rozas de Madrid</title>
