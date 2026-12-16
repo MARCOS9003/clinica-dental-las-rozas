@@ -21,22 +21,49 @@ highlight()
 const slides=[['clinica','Recreación del gabinete dental'],['detalle','Instrumental dental'],['sonrisa','Sonrisa ilustrativa generada con IA']]
 let index=0
 const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-function show(i){
-  const direction = Math.sign(i-index)
-  index=(i+slides.length)%slides.length
-  const [file,alt]=slides[index]
-  if(direction){
-    $('#photo').srcset=`${file}-480.webp 480w, ${file}-840.webp 840w, ${file}-1170.webp 1170w, ${file}.webp 1536w`
-    $('#photo').src=file+'.webp'
+const surface=$('#enlarge')
+const strip=document.createElement('span')
+strip.className='strip'
+const photos=slides.map(([file,alt],i)=>{
+  const photo=i?new Image():$('#photo')
+  if(i){
+    photo.fetchPriority='low'
+    photo.sizes=strip.firstChild.sizes
+    photo.srcset=`${file}-480.webp 480w, ${file}-840.webp 840w, ${file}-1170.webp 1170w, ${file}.webp 1536w`
+    photo.src=file+'.webp'
   }
-  $('#photo').alt=alt
-  if(direction && motion.matches) {
-    $('#photo').animate([
-      {opacity:.55, translate:direction*24+'px 0',scale:1.08},
-      {opacity:1,translate:'0px 0',scale:1}
-    ],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'})
+  photo.alt=alt
+  photo.draggable=false
+  strip.append(photo)
+  return photo
+})
+surface.append(strip)
+let slideAnimation,drag,ignoreTap=false
+function positionSlides(){
+  strip.style.transform=''
+  photos.forEach((photo,i)=>{
+    const offset=(i-index+slides.length)%slides.length
+    photo.style.left=(offset===slides.length-1?-1:offset)*100+'%'
+    photo.setAttribute('aria-hidden',i!==index)
+    $('#dots').children[i].setAttribute('aria-pressed',i===index)
+    $('#dots').children[i].classList.toggle('selected',i===index)
+  })
+}
+function show(i,dx=0){
+  if(slideAnimation || drag)return
+  const delta=(i-index+slides.length)%slides.length
+  const step=delta===slides.length-1?-1:delta
+  function finish(){
+    index=(index+step+slides.length)%slides.length
+    positionSlides()
+    slideAnimation=null
   }
-  ;[...$('#dots').children].forEach((b,j)=>b.classList.toggle('selected',j===index))
+  if(!motion.matches || (!step && !dx))return finish()
+  slideAnimation=strip.animate([
+    {transform:`translate3d(${dx}px,0,0)`},
+    {transform:`translate3d(${-step*100}%,0,0)`}
+  ],{duration:dx?260:380,easing:'cubic-bezier(.22,.74,.24,1)'})
+  slideAnimation.onfinish=finish
 }
 slides.forEach(([,alt],i)=>{
   const b=document.createElement('button')
@@ -114,7 +141,7 @@ function render(){
   $('#cards').innerHTML=services.slice(0,expanded?8:4).map(([name,price],i)=>`<button>${icon(i)}<h3>${name}</h3><span>Desde ${price} €</span><svg><use href="#arr"/></svg></button>`).join('')
   document.querySelectorAll('#cards button').forEach((b,i)=>b.onclick=()=>{
     const [name,price,description]=services[i]
-    modal(name,`${icon(i)}<p>${description}</p><p>Desde ${price} € · Precio provisional</p><button class="book">Probar cita</button>`)
+    modal(name,`${icon(i)}<p>${description}</p><p>Desde ${price} € · Precio provisional</p><button class="book">Pedir cita</button>`)
     playIcon($('#content .treatment'))
     $('#content button').onclick=()=>book(i+1)
   })
@@ -185,7 +212,7 @@ function book(selected=0,preferred){
   while(!slots(first,now).length)first.setDate(first.getDate()+1)
   let date=preferred && slots(preferred,now).length?preferred:first
   let month=new Date(date.getFullYear(),date.getMonth(),1)
-  modal('Simular cita',`<p>Elige una fecha y una hora de ejemplo. La agenda es simulada.</p>
+  modal('Pedir cita',`<p>Elige una fecha y una hora de ejemplo. La agenda es simulada.</p>
     <label>Motivo<select id="service"><option>Primera visita</option>${services.map(([name])=>'<option>'+name+'</option>').join('')}</select></label>
     <div class="month"><button aria-label="Mes anterior">‹</button><strong aria-live="polite"></strong><button aria-label="Mes siguiente">›</button></div>
     <div class="calendar"></div><div id="times"></div>`)
@@ -269,16 +296,17 @@ const viewer = $('#viewer')
 const gallery = $('.gallery')
 const home = gallery.parentElement
 const photoSizes = $('#photo').sizes
-$('#enlarge').onclick=()=>{
+$('#enlarge').onclick=e=>{
+  if(e.detail && ignoreTap)return
   if(viewer.open) return viewer.close()
-  $('#photo').sizes='min(94vw,125vh,1350px)'
+  photos.forEach(photo=>photo.sizes='min(94vw,125vh,1350px)')
   viewer.append(gallery)
   viewer.showModal()
   $('#enlarge').ariaLabel='Reducir fotografía'
 }
 $('.dismiss').onclick=()=>viewer.close()
 viewer.onclose=()=>{
-  $('#photo').sizes=photoSizes
+  photos.forEach(photo=>photo.sizes=photoSizes)
   home.append(gallery)
   $('#enlarge').ariaLabel='Ampliar fotografía'
   $('#enlarge').focus({preventScroll:true})
@@ -288,17 +316,31 @@ viewer.onkeydown=e=>{
   if(e.key==='ArrowRight')show(index+1)
   if(e.key==='ArrowLeft')show(index-1)
 }
-let startPoint
-gallery.addEventListener('touchstart',e=>{
-  startPoint=e.touches.length===1?e.touches[0]:null
-},{passive:true})
-gallery.addEventListener('touchend',e=>{
-  if(!startPoint)return
-  const dx=e.changedTouches[0].clientX-startPoint.clientX
-  const dy=e.changedTouches[0].clientY-startPoint.clientY
-  if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.5))show(index-Math.sign(dx))
-  startPoint=null
-},{passive:true})
+surface.onpointerdown=e=>{
+  ignoreTap=false
+  if(!e.isPrimary || e.button!==0 || slideAnimation)return
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp,dx:0}
+  surface.setPointerCapture(e.pointerId)
+}
+surface.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dx=e.clientX-drag.x
+  if(!ignoreTap && Math.abs(dx)<Math.max(6,Math.abs(e.clientY-drag.y)))return
+  ignoreTap=true
+  const width=surface.clientWidth
+  drag.dx=Math.max(-width,Math.min(width,dx))
+  strip.style.transform=`translate3d(${drag.dx}px,0,0)`
+}
+function releaseSlide(e){
+  if(drag?.id!==e.pointerId)return
+  const {dx,start}=drag
+  drag=null
+  if(!dx)return
+  const flick=Math.abs(dx)>24 && Math.abs(dx)/(e.timeStamp-start)>.4
+  const change=e.type==='pointerup' && (flick || Math.abs(dx)>surface.clientWidth*.2)
+  show(change?index-Math.sign(dx):index,dx)
+}
+surface.onpointerup=surface.onpointercancel=surface.onlostpointercapture=releaseSlide
 
 document.querySelectorAll('figcaption span').forEach(stars=>{
   stars.innerHTML=Array.from(stars.textContent,(star,i)=>
