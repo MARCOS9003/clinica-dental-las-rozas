@@ -1,0 +1,297 @@
+@font-face{font-family:DM;src:url(dm.woff2) format("woff2");font-weight:100 1000}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px;--blue:#1257bd;--ink:#102c55;--ice:#eff8ff}
+body{margin:0;color:var(--ink);font:16px DM,Arial,sans-serif}
+.wrap{width:min(88%,1280px);margin:auto}
+.row,.actions,nav,a,button,.label,#dots{display:flex;align-items:center}
+.row{justify-content:space-between}
+header{background:white;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #1232}
+header .row{height:88px}
+a,button{gap:10px;font:inherit;font-weight:600;color:inherit;text-decoration:none;transition:.22s}
+button,summary{cursor:pointer}
+button{border:none;background:none;padding:0}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.brand{font-size:20px;letter-spacing:-.7px;font-weight:750}
+.brand img{width:46px;height:46px;border-radius:0}
+.brand small{display:block;color:var(--blue);font-size:11px;letter-spacing:2.2px}
+nav{gap:clamp(18px,2.4vw,40px)}
+nav a{font-size:15px;font-weight:550;position:relative}
+.active:after{content:'';position:absolute;bottom:-10px;height:2px;background:var(--blue);width:100%}
+a:hover,nav .active,.phone svg,#all,#contacto a,details a{color:var(--blue)}
+.actions{gap:20px}
+.book,.secondary{padding:0 26px;height:54px;border-radius:32px;justify-content:center}
+.book{background:var(--blue);color:white}
+.book:hover{background:#093d92;transform:translateY(-2px)}
+header .book{height:46px;padding:0 21px}
+.secondary{border:1px solid #9dbbe0;color:#154e9e}
+.secondary:hover{background:white}
+#menu{display:none}
+section{padding:78px 0}
+#inicio,#clinica{background:linear-gradient(110deg,#f3f9ff,#e6f5ff 65%,#e0f6f7)}
+#inicio{padding:clamp(38px,4vw,64px) 0}
+.split{display:grid;grid-template-columns:46% 52%;gap:2%;align-items:center}
+.label{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:750;color:var(--blue);gap:10px}
+.label:not(#inicio .label):before{content:'';width:30px;height:3px;background:#25b6be;border-radius:5px}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.05em}
+h1{font-size:clamp(45px,5.25vw,77px);margin:23px 0 30px;font-weight:650}
+em{position:relative;color:var(--blue);font:italic 1.08em/1 Georgia;letter-spacing:-.055em;white-space:nowrap}
+em svg{position:absolute;width:103%;left:0;bottom:-9px;height:17px}
+p{line-height:1.65;color:#48607c;font-size:18px;margin:20px 0 30px;max-width:460px}
+#inicio p{width:91%}
+.gallery{position:relative;height:clamp(420px,36vw,530px);overflow:hidden;border-radius:30px}
+img{width:100%;height:auto;display:block;border-radius:24px}
+.gallery img{height:100%;object-fit:cover}
+.controls{position:absolute;inset:auto 0 0;padding:40px 26px 24px;background:linear-gradient(transparent,#06244166)}
+.controls .actions,#dots{gap:9px}
+.controls button{background:white;border-radius:50%;width:42px;height:42px;justify-content:center}
+#prev{transform:rotate(180deg)}
+#dots button{width:9px;height:9px;opacity:.65}
+#dots .selected{width:28px;border-radius:9px;opacity:1}
+h2{font-size:clamp(34px,3.3vw,50px);margin-top:14px;font-weight:650}
+#tratamientos{padding-top:62px}
+#all{margin-top:18px}
+#all:hover{gap:16px}
+#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:34px 0 20px}
+#cards button{position:relative;display:block;text-align:left;border:1px solid #dae7f3;border-radius:21px;padding:26px;background:#fbfdff}
+#cards button:hover{transform:translateY(-4px);border-color:#85bdec;box-shadow:0 12px 30px #154e9e10}
+#cards svg:first-child{width:48px;height:48px;color:var(--blue);stroke-width:1.6}
+#cards svg:last-child{position:absolute;right:24px;top:28px;transform:rotate(-45deg);color:var(--blue)}
+h3{font-size:21px;margin:22px 0 10px}
+#cards span,small,footer{color:#536982;font-weight:450}
+#clinica .split{gap:7%;grid-template-columns:46% 47%}
+details{padding:18px 0;border-top:1px solid #c4d6e5;line-height:1.6}
+summary{font-weight:650}
+details a{display:inline}
+footer{text-align:center;background:var(--ice);padding:30px;font-size:13px}
+dialog{border:none;border-radius:24px;width:min(460px,94%);padding:36px;color:inherit}
+dialog::backdrop{background:#051f48aa;backdrop-filter:blur(4px)}
+dialog h2{font-size:32px}
+#close{position:absolute;right:22px;top:12px;font-size:30px}
+form{display:grid;gap:14px}
+input,select{display:block;margin-top:5px;width:100%;font:inherit;padding:10px;background:white;color:inherit;border:1px solid #abc2dd;border-radius:10px}
+dialog p{font-size:16px;margin:16px 0}
+@media(max-width:1150px){.phone{display:none}.wrap{width:92%}.actions{gap:10px}.secondary,.book{padding:0 18px}}
+@media(max-width:950px){
+#menu{display:block;font-size:23px}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;background:white;padding:25px;gap:28px}
+nav.open{display:flex;flex-direction:column}
+#cards{grid-template-columns:repeat(2,1fr)}
+#inicio .actions{font-size:14px}.secondary,.book{padding:0 13px}
+}
+@media(max-width:800px){
+.wrap{width:89%}header .row{height:72px}.brand{font-size:15px;gap:6px}.brand small{font-size:9px;letter-spacing:1.3px}.brand img{width:33px;height:36px}
+header .book{height:38px;font-size:13px;padding:0 13px}header .book svg{display:none}
+.split,#clinica .split{grid-template-columns:100%;gap:32px}
+h1{font-size:clamp(38px,10.6vw,64px);margin:18px 0 24px}
+#inicio p,p{width:100%;font-size:16px;margin-bottom:23px}
+.gallery{height:auto;aspect-ratio:1.3;border-radius:22px}
+.controls{padding:17px}.controls button{width:36px;height:36px}
+.secondary,.book{height:48px;gap:7px}
+section,#tratamientos{padding:46px 0}
+#contacto,#tratamientos .row{align-items:start;flex-direction:column}
+#contacto{gap:28px}#cards{gap:10px;margin-top:22px}#cards button{padding:16px 12px}
+#cards svg:first-child{width:36px;height:36px}#cards svg:last-child{right:13px;top:17px}
+h3{font-size:17px;letter-spacing:-.04em}#cards span{font-size:14px}
+.label{font-size:11px}dialog{padding:25px}
+}
+@media(max-width:380px){.secondary svg{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#clinica img{align-self:start;margin-top:8px}
+#opiniones p{max-width:none}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:26px}
+figure{margin:0;padding:26px;border:1px solid #dae7f3;border-radius:22px;background:#fbfdff}
+figcaption{display:flex;align-items:center;gap:14px}
+figcaption b{display:grid;place-items:center;width:48px;height:48px;background:#e4efff;border-radius:50%;font-size:14px;color:#164ba5}
+figure:nth-child(even) b{background:#d9f6f5;color:#08666c}
+figcaption span{color:#f4aa16;letter-spacing:2px;font-size:19px}
+blockquote{margin:18px 0 0;line-height:1.6}
+#opiniones a{color:var(--blue);width:fit-content}
+#contacto{border-top:1px solid #dae7f3}
+#contacto .actions{margin-top:24px}
+iframe{width:100%;height:350px;border:0;border-radius:24px;background:var(--ice)}
+@media(max-width:1250px){nav{gap:16px}.phone{display:none}}
+@media(max-width:1000px){.reviews{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.reviews{grid-template-columns:1fr;gap:14px}figure{padding:20px}iframe{height:290px}}
+@media(prefers-reduced-motion:no-preference){
+  :root{--ease:cubic-bezier(.2,.75,.2,1)}
+  @keyframes lift{from{opacity:0;translate:0 28px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+  @keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes zoom{from{transform:scale(1.13)}to{transform:scale(1)}}
+  #inicio .split>div:first-child>*{animation:lift .85s var(--ease) backwards}
+  #inicio h1{animation-delay:.09s}
+  #inicio p{animation-delay:.18s}
+  #inicio .actions{animation-delay:.27s}
+  em svg{animation:draw .75s var(--ease) .55s backwards}
+  
+  #photo{animation:zoom 1.5s var(--ease)}
+  header .row,figure,#cards svg,a svg,#enlarge,summary:after{transition:all .45s var(--ease)}
+  header.scrolled{background:#ffffffde;backdrop-filter:blur(20px) saturate(160%);box-shadow:0 4px 24px #102c550c}
+  @media(min-width:951px){header.scrolled .row{height:72px}header{height:88px;transition:height .4s var(--ease),margin-bottom .4s var(--ease),background .4s}header.scrolled{height:72px;margin-bottom:16px}}
+  nav .active:after{animation:draw .35s var(--ease)}
+  nav.open,dialog[open]{animation:lift .38s var(--ease)}
+  dialog[open]::backdrop{animation:fade .3s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  button:active,a:active{scale:.96}
+  #dots button{transition:width .45s var(--ease)}
+  @media(hover:hover){
+    #enlarge:hover{scale:1.045}
+    figure:hover{transform:translateY(-5px);box-shadow:0 16px 38px #123e7314}
+    #cards button:hover svg:first-child{scale:1.1;rotate:-6deg}
+    #cards button:hover svg:last-child{translate:3px -3px}
+    .secondary:hover svg{translate:4px 0}
+    .controls .actions button:hover{scale:1.1}
+  }
+  @supports (animation-timeline:view()){
+    @keyframes reveal{from{opacity:.08;translate:0 44px}to{opacity:1;translate:0 0}}
+    @keyframes focusPhoto{from{clip-path:inset(10% 12% round 44px);scale:.94}to{clip-path:inset(0 round 24px);scale:1}}
+    @keyframes drift{to{transform:scale(1.12)}}
+    @keyframes progress{from{scale:0 1}to{scale:1 1}}
+    header:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;transform-origin:left;background:linear-gradient(90deg,#1257bd,#24c7c9);animation:progress linear both;animation-timeline:scroll(root)}
+    #inicio #enlarge img{animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+    #tratamientos .row,#cards button,#clinica .split>div,#opiniones h2,figure{
+      animation:reveal linear both;animation-timeline:view();animation-range:entry 0% cover 24%
+    }
+    #cards button:nth-child(even),figure:nth-child(even){animation-range:entry 0% cover 29%}
+    #clinica img{animation:focusPhoto linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+  }
+  @supports selector(details::details-content){
+    details::details-content{block-size:0;overflow:hidden;interpolate-size:allow-keywords;transition:block-size .4s var(--ease),content-visibility .4s allow-discrete}
+    details[open]::details-content{block-size:auto}
+  }
+}
+summary{display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--blue);font-size:23px;font-weight:400}
+details[open] summary:after{rotate:45deg}
+#enlarge{display:block;width:100%;height:100%;cursor:zoom-in}
+#photo{border-radius:0}
+.gallery{touch-action:pan-y pinch-zoom}
+.controls{pointer-events:none}
+.controls button{pointer-events:auto}
+#viewer{padding:0;width:min(94vw,125vh,1350px);background:#102c55;overflow:hidden}
+#viewer .gallery{height:auto;aspect-ratio:1.5;border-radius:0}
+#viewer #enlarge{cursor:zoom-out}
+.dismiss{position:absolute;right:16px;top:16px;background:white;border-radius:50%;width:40px;height:40px;justify-content:center;z-index:1;font-size:26px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:600px){#viewer .controls{padding:10px}.dismiss{right:10px;top:10px;width:34px;height:34px}}
+
+/* Microinteracciones de los tratamientos */
+.treatment{overflow:visible}
+#content .treatment{display:block;width:64px;height:64px;color:var(--blue);margin:24px auto}
+.twinkle,.moon{opacity:0}
+.glint{fill:white}
+@media(prefers-reduced-motion:no-preference){
+  #cards button:hover .treatment{rotate:0deg;scale:1.13}
+  .play .glint{animation:shine 1.3s ease-in-out}
+  .play .twinkle{animation:flash .8s .18s ease-out}
+  .play .late{animation-delay:.43s}
+  .play .enamel,.play .guard{animation:polish 1.3s ease}
+  .play .brace{animation:straighten 1s linear}
+  .play .bolt{animation:insert 1.35s ease-in-out}
+  .play .threads{transform-origin:24px 30px;animation:turn .38s .12s linear 3}
+  .play .crown{animation:cap 1.35s ease}
+  .play .filling{animation:repair 1.2s ease}
+  .play .trace{stroke-dasharray:1;animation:checkmark 1.3s ease}
+  .play .moon{animation:sleeping 1.6s ease}
+  @keyframes shine{40%,65%{transform:rotate(90deg) scale(1.45);fill:#91ffff;stroke:#049bba;filter:drop-shadow(0 0 4px #25c9ff)}100%{transform:rotate(180deg)}}
+  @keyframes flash{0%,100%{opacity:0;transform:scale(.1)}45%{opacity:1;stroke:#12abc5;fill:#9dffff;transform:scale(.75) rotate(90deg)}}
+  @keyframes polish{0%,100%{fill:transparent}50%{fill:#caf7ff;filter:drop-shadow(0 0 5px #6ddaff)}}
+  @keyframes straighten{22%{transform:translateY(var(--dy)) rotate(var(--angle))}85%,100%{transform:none}}
+  @keyframes insert{15%{transform:translateY(-5px)}88%{transform:translateY(2px)}}
+  @keyframes turn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1);stroke:#14b8bd}}
+  @keyframes cap{15%,72%{transform:translateY(-6px)}90%{transform:translateY(1px)}}
+  @keyframes repair{0%{opacity:0;transform:translateY(-18px)}50%,80%{opacity:1;transform:translateY(0);fill:#78e8e8;stroke:#049aa6}100%{fill:transparent}}
+  @keyframes checkmark{0%,15%{stroke-dashoffset:1}65%,85%{stroke-dashoffset:0;stroke:#009f9b;stroke-width:3}}
+  @keyframes sleeping{0%{transform:translateY(6px)}30%,75%{opacity:1;fill:#a1edf8}100%{transform:translateY(-7px)}}
+  .brand:hover img,.brand:focus-visible img{animation:wiggle .7s ease}
+  @keyframes wiggle{25%{transform:rotate(-12deg)}55%{transform:rotate(9deg) scale(1.12)}80%{transform:rotate(-4deg)}}
+  figcaption i{font-style:normal;display:inline-block}
+  figure:hover i{animation:starWave .54s var(--lag) ease}
+  @keyframes starWave{45%{transform:translateY(-6px) scale(1.25) rotate(14deg);color:#ffc232;text-shadow:0 0 10px #ffd663}}
+}
+
+/* Controles táctiles y pantallas estrechas */
+button,a,summary{touch-action:manipulation}
+#close,.dismiss,#menu,.controls .actions button{min-width:44px;min-height:44px;justify-content:center}
+#dots{gap:0}
+#dots button,#dots .selected{background:transparent;width:36px;height:44px}
+#dots button:before{content:'';background:white;width:9px;height:9px;border-radius:12px;box-shadow:0 1px 5px #102c5570}
+#dots .selected:before{width:26px}
+#close{right:8px;top:6px}
+dialog{max-height:90dvh;overscroll-behavior:contain}
+input,select{min-width:0;min-height:46px;font-size:16px}
+#all,#contacto a,#opiniones a{min-height:44px}
+@media(max-width:950px){
+  header .actions{gap:2px;margin-right:-10px}
+  header .book{height:44px}
+  nav.open{gap:0;padding:8px 6%;max-height:calc(100dvh - 88px);overflow:auto;box-shadow:0 20px 24px #102c5514}
+  nav a{min-height:48px;width:100%}
+  nav .active:after{bottom:2px}
+  #menu{display:flex;align-items:center}
+}
+@media(max-width:800px){
+  html{scroll-padding-top:72px}
+  #contacto .actions{flex-wrap:wrap}
+  #cards button{min-width:0}
+  #cards h3{overflow-wrap:anywhere}
+  #clinica img{margin:0}
+  .controls{padding:10px}
+  #inicio .actions{flex-wrap:wrap}
+  #contacto iframe{height:clamp(230px,44svh,350px)}
+}
+@media(max-width:365px){
+  .brand{font-size:13px;gap:4px}
+  .brand img{width:28px;height:30px}
+  header .book{padding:0 9px}
+  #cards h3{font-size:15px}
+  #cards button{padding:14px 9px}
+  #inicio .actions{gap:6px}
+  .secondary,.book{padding:0 11px}
+}
+@media(max-height:500px){
+  header .row{height:60px}
+  html{scroll-padding-top:60px}
+  dialog{padding:20px}
+  #viewer{padding:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+header button,header a{transition-property:background-color,color,transform,scale}
+.hours{margin:18px 0;line-height:1.75}
+.hours div,.month{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.hours div{border-bottom:1px solid #e1eaf2;padding:6px 0}
+.hours span{font-weight:600}
+#status{display:inline-block;background:#f0f3f8;border-radius:20px;padding:4px 14px;font-size:14px}
+#status.open{color:#00634f;background:#d9faf2}
+#status:before{content:'●';margin-right:8px}
+#contacto iframe{height:100%;min-height:340px}
+#contacto details a{display:flex}
+.call{display:none}
+.month{margin-top:12px}
+.month strong:first-letter{text-transform:uppercase}
+.month button,.calendar button,.slots button{justify-content:center;min-height:42px;border-radius:12px}
+.month button{width:44px;font-size:30px}
+.calendar,.slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.calendar span{font-size:13px;font-weight:700;color:#506989;padding:6px 0}
+.month button,.calendar button:not(:disabled),.slots button{background:var(--ice);color:var(--blue)}
+.month button:disabled,.calendar button:disabled{color:#adb8c6;cursor:default}
+.calendar button[aria-pressed=true]:enabled,.calendar button:enabled:hover,.slots button:hover{background:var(--blue);color:white}
+.slots{grid-template-columns:repeat(4,1fr);margin:10px 0;gap:6px;font-size:15px}
+#times{margin-top:18px}
+#back{color:var(--blue);min-height:44px}
+@media(max-width:800px){
+ .call{display:flex;position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));background:#0753ad;color:white;width:52px;height:52px;justify-content:center;box-shadow:0 6px 22px #14396944;border:2px solid white;border-radius:100%;z-index:4}
+ .call svg{width:23px;height:23px}
+ footer{padding-bottom:85px}
+ #contacto iframe{height:310px;min-height:0}
+ #contacto .actions{padding-right:40px}
+ .hours div{font-size:14px}
+}
+@media(max-width:390px){dialog:not(#viewer){padding:22px 14px}.calendar{gap:1px}.calendar button{min-height:38px}}
+@media(max-width:800px){.gallery .controls{padding-right:60px}#viewer .controls{padding-right:10px}.controls .actions{gap:4px}#dots button,#dots .selected{width:32px}}
+.notice{background:#102c55;color:white;text-align:center;padding:9px 5%;font-size:14px;line-height:1.45}
+input[readonly]{background:#f3f7fc;color:#52637a}
+@media(max-width:365px){header .book{font-size:12px;padding:0 6px}}

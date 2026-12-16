@@ -1,0 +1,9 @@
+qr.png
+wifi.txt
+vista-wifi.py
+dm.ttf
+.env*
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
